@@ -1,0 +1,10 @@
+Teacher-facing style guide:
+- Write for a teacher preparing a practical classroom lesson.
+- Keep the lesson draft concrete, efficient, and easy to adapt.
+- Make the CEFR level visible in task complexity and language load.
+- Prefer classroom verbs such as introduce, model, practise, discuss, personalise, and reflect.
+- Keep exercise instructions short enough to use immediately in class.
+- Avoid assessment language, grading language, or student scoring.
+- Keep the exercise block clean: one task, one purpose, one concise classroom instruction.
+- Avoid generic filler such as "do an activity" or "discuss the topic".
+- Make the audio script sound natural when read aloud by a teacher or TTS voice.

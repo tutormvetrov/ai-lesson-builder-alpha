@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Lesson Builder</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel auth-shell">
+        <div class="section-header">
+          <div>
+            <h1>AI Lesson Builder</h1>
+            <p class="intro">Teacher-facing local lesson generator with protected access, local retention cleanup, and predictable background boot.</p>
+          </div>
+          <div class="auth-status-box">
+            <p id="current-teacher" class="muted-text">Not signed in.</p>
+            <button id="logout-button" class="secondary-button" type="button" hidden>Log out</button>
+          </div>
+        </div>
+
+        <section id="auth-panel" class="auth-panel">
+          <div class="status-card">
+            <div class="status-row">
+              <span class="status-label">Access</span>
+              <span id="auth-mode-badge" class="status-badge status-warning">Sign in required</span>
+            </div>
+            <p id="auth-detail" class="status-detail">Sign in to generate and store lesson drafts. On first run, create the first teacher account.</p>
+          </div>
+
+          <form id="auth-form" class="lesson-form">
+            <label class="field">
+              <span>Email</span>
+              <input id="auth-email" type="email" autocomplete="username" required>
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <input id="auth-password" type="password" autocomplete="current-password" required>
+            </label>
+
+            <label class="field field-wide">
+              <span>Display name</span>
+              <input id="auth-display-name" type="text" placeholder="Optional on first account setup">
+            </label>
+
+            <div class="action-row">
+              <button id="auth-submit-button" type="submit">Sign in</button>
+            </div>
+          </form>
+
+          <p id="auth-error" class="error" hidden></p>
+        </section>
+
+        <div id="privacy-card" class="status-card">
+          <div class="status-row">
+            <span class="status-label">Privacy</span>
+            <span id="privacy-badge" class="status-badge status-neutral">Local only</span>
+          </div>
+          <p id="privacy-summary" class="status-detail">Teacher accounts, lesson drafts, and generated audio stay on this machine.</p>
+        </div>
+      </section>
+
+      <div id="app-shell" hidden>
+        <section class="panel hero-panel">
+          <div class="status-grid">
+            <div class="status-card">
+              <div class="status-row">
+                <span class="status-label">AI Status</span>
+                <span id="ai-health-badge" class="status-badge status-neutral">Checking...</span>
+              </div>
+              <p id="ai-health-detail" class="status-detail">Checking local AI availability.</p>
+            </div>
+
+            <div class="status-card">
+              <div class="status-row">
+                <span class="status-label">History Size</span>
+                <span id="history-count" class="status-badge status-neutral">0</span>
+              </div>
+              <p id="history-detail" class="status-detail">Saved drafts will appear here after generation.</p>
+            </div>
+          </div>
+
+          <form id="lesson-form" class="lesson-form">
+            <label class="field">
+              <span>Topic</span>
+              <input id="topic" name="topic" type="text" placeholder="Travel, food, job interviews" required>
+            </label>
+
+            <label class="field">
+              <span>CEFR level</span>
+              <select id="level" name="level" required>
+                <option value="A1">A1</option>
+                <option value="A2">A2</option>
+                <option value="B1">B1</option>
+                <option value="B2">B2</option>
+                <option value="C1">C1</option>
+                <option value="C2">C2</option>
+              </select>
+            </label>
+
+            <label class="field field-wide">
+              <span>Goal (optional)</span>
+              <input id="goal" name="goal" type="text" placeholder="Practise asking follow-up questions about healthy food choices">
+            </label>
+
+            <div class="action-row">
+              <button id="submit-button" type="submit">Generate lesson</button>
+              <button id="regenerate-lesson-button" class="secondary-button" type="button" disabled>Regenerate lesson</button>
+            </div>
+          </form>
+
+          <p id="status-message" class="status" role="status" hidden></p>
+          <p id="error-message" class="error" role="alert" hidden></p>
+        </section>
+
+        <section class="panel">
+          <div class="section-header">
+            <h2>Recent Lessons</h2>
+            <div class="action-row history-toolbar">
+              <label class="history-select-all">
+                <input id="history-select-all" type="checkbox">
+                <span>Select all visible</span>
+              </label>
+              <span id="history-selection-count" class="muted-text">0 selected</span>
+              <button id="delete-history-button" class="danger-button" type="button" disabled>Delete selected</button>
+              <button id="refresh-history-button" class="secondary-button" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="filter-grid">
+            <label class="field">
+              <span>Filter topic</span>
+              <input id="history-topic-filter" type="text" placeholder="Any topic">
+            </label>
+
+            <label class="field">
+              <span>Level</span>
+              <select id="history-level-filter">
+                <option value="">All levels</option>
+                <option value="A1">A1</option>
+                <option value="A2">A2</option>
+                <option value="B1">B1</option>
+                <option value="B2">B2</option>
+                <option value="C1">C1</option>
+                <option value="C2">C2</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Source</span>
+              <select id="history-source-filter">
+                <option value="">All sources</option>
+                <option value="ollama">Live Ollama</option>
+                <option value="fallback">Fallback</option>
+                <option value="stub">Stub</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Sort</span>
+              <select id="history-sort">
+                <option value="date_desc">Newest first</option>
+                <option value="date_asc">Oldest first</option>
+                <option value="topic_asc">Topic A-Z</option>
+                <option value="topic_desc">Topic Z-A</option>
+                <option value="level_asc">Level A1-C2</option>
+                <option value="source_asc">Source</option>
+              </select>
+            </label>
+          </div>
+
+          <p id="history-empty" class="muted-text">No saved lessons yet.</p>
+          <div id="history-list" class="history-list"></div>
+        </section>
+
+        <section id="lesson-result" class="panel lesson-result" hidden>
+          <div class="section-header">
+            <h2>Lesson Draft</h2>
+            <div class="action-row">
+              <button id="save-lesson-button" type="button">Save edits</button>
+              <button id="copy-lesson-button" class="secondary-button" type="button">Copy as text</button>
+              <button id="copy-audio-script-button" class="secondary-button" type="button">Copy audio script</button>
+              <button id="export-text-button" class="secondary-button" type="button">Export .txt</button>
+            </div>
+          </div>
+
+          <div class="status-grid">
+            <div class="status-card result-status-card">
+              <div class="status-row">
+                <span class="status-label">Generation Source</span>
+                <span id="generation-badge" class="status-badge status-neutral">Unknown</span>
+              </div>
+              <p id="generation-detail" class="status-detail"></p>
+              <p id="generation-duration" class="status-detail"></p>
+            </div>
+
+            <div class="status-card result-status-card">
+              <div class="status-row">
+                <span class="status-label">Lesson Quality Snapshot</span>
+                <span id="evaluation-summary-badge" class="status-badge status-neutral">Pending</span>
+              </div>
+              <p id="evaluation-summary" class="status-detail"></p>
+              <div id="evaluation-grid" class="evaluation-grid"></div>
+            </div>
+
+            <div class="status-card result-status-card">
+              <div class="status-row">
+                <span class="status-label">Edit Status</span>
+                <span id="editor-status-badge" class="status-badge status-neutral">Saved</span>
+              </div>
+              <p id="editor-status-detail" class="status-detail"></p>
+            </div>
+          </div>
+
+          <div class="result-block">
+            <div class="section-header">
+              <h3>Title</h3>
+              <span class="muted-text">Editable</span>
+            </div>
+            <input id="lesson-title-editor" type="text" class="editor-input" placeholder="Lesson title">
+          </div>
+
+          <div class="result-block">
+            <div class="section-header">
+              <h3>Outline</h3>
+              <span class="muted-text">Each step stays editable</span>
+            </div>
+            <div id="lesson-outline-editor" class="outline-editor"></div>
+          </div>
+
+          <div class="result-block">
+            <div class="section-header">
+              <h3>Exercises</h3>
+              <button id="regenerate-exercise-button" class="secondary-button" type="button" disabled>Regenerate first exercise</button>
+            </div>
+            <div id="lesson-exercises" class="exercise-editor-list"></div>
+          </div>
+
+          <div class="result-block">
+            <div class="section-header">
+              <h3>Audio Script</h3>
+              <span class="muted-text">Teacher can polish this directly</span>
+            </div>
+            <textarea id="lesson-audio-script-editor" class="editor-textarea" rows="5"></textarea>
+          </div>
+
+          <div class="result-block">
+            <div class="section-header">
+              <h3>Audio Preview</h3>
+              <div class="action-row">
+                <select id="voice-select" class="voice-select"></select>
+                <button id="generate-audio-button" class="secondary-button" type="button">Generate audio</button>
+              </div>
+            </div>
+            <p id="audio-status" class="muted-text"></p>
+            <p id="audio-error" class="error" hidden></p>
+            <audio id="lesson-audio-player" controls hidden></audio>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

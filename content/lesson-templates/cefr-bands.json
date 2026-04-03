@@ -1,0 +1,38 @@
+{
+  "basic": {
+    "outlineFrames": [
+      "Warm up with simple questions about {{topic}}.",
+      "Present and model key language such as {{vocabularyLine}}.",
+      "Controlled speaking practice that helps students {{goalOrTopic}}.",
+      "Short pair task where students personalise the new language."
+    ],
+    "exerciseType": "structured-speaking",
+    "exerciseTitle": "Prompted Pair Practice",
+    "exerciseFrame": "Students use short prompts and vocabulary such as {{vocabularyPair}} to speak about {{topic}}. {{goalSentence}}",
+    "audioFrame": "Welcome to this {{level}} lesson on {{topic}}. We will learn useful language such as {{vocabularyLine}}, practise it step by step, and finish with a short speaking task. {{goalAudio}}"
+  },
+  "independent": {
+    "outlineFrames": [
+      "Lead in with a short discussion about {{topic}}.",
+      "Highlight useful vocabulary and functional language such as {{vocabularyLine}}.",
+      "Guided communicative practice focused on {{goalOrTopic}}.",
+      "Fluency task where students personalise the topic and react to each other."
+    ],
+    "exerciseType": "communicative-practice",
+    "exerciseTitle": "Pairwork Discussion Task",
+    "exerciseFrame": "Students compare ideas in pairs, use language such as {{vocabularyPair}}, and keep the discussion moving while talking about {{topic}}. {{goalSentence}}",
+    "audioFrame": "Welcome to this {{level}} lesson on {{topic}}. We will build topic vocabulary such as {{vocabularyLine}}, move into guided speaking practice, and finish with a fluency task. {{goalAudio}}"
+  },
+  "advanced": {
+    "outlineFrames": [
+      "Open with a nuanced discussion prompt linked to {{topic}}.",
+      "Analyse precise vocabulary and discourse moves such as {{vocabularyLine}}.",
+      "Targeted practice that develops {{goalOrTopic}}.",
+      "Extended speaking task with reflection, reformulation, and follow-up questions."
+    ],
+    "exerciseType": "discussion-and-reformulation",
+    "exerciseTitle": "Nuanced Speaking Task",
+    "exerciseFrame": "Students discuss a challenging question about {{topic}}, integrate language such as {{vocabularyPair}}, and refine their responses for clarity and nuance. {{goalSentence}}",
+    "audioFrame": "Welcome to this {{level}} lesson on {{topic}}. We will explore precise language such as {{vocabularyLine}}, practise communicating ideas with nuance, and finish with an extended discussion task. {{goalAudio}}"
+  }
+}

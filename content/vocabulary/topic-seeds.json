@@ -1,0 +1,168 @@
+{
+  "_default": [
+    "key expressions",
+    "useful collocations",
+    "classroom discussion prompts",
+    "follow-up questions"
+  ],
+  "food": [
+    "ingredients",
+    "flavours",
+    "menu descriptions",
+    "cooking methods",
+    "street food",
+    "seasonal produce"
+  ],
+  "travel": [
+    "itinerary",
+    "boarding pass",
+    "landmark",
+    "delayed flight",
+    "accommodation",
+    "day trip"
+  ],
+  "job interview": [
+    "strengths",
+    "relevant experience",
+    "follow-up questions",
+    "career goals",
+    "salary expectations",
+    "team projects"
+  ],
+  "technology": [
+    "digital habits",
+    "privacy settings",
+    "screen time",
+    "remote collaboration",
+    "online safety",
+    "user experience"
+  ],
+  "health": [
+    "daily habits",
+    "sleep routine",
+    "balanced diet",
+    "stress management",
+    "medical advice",
+    "symptoms"
+  ],
+  "environment": [
+    "carbon footprint",
+    "public transport",
+    "recycling habits",
+    "renewable energy",
+    "climate action",
+    "community projects"
+  ],
+  "education": [
+    "study habits",
+    "classroom routines",
+    "peer feedback",
+    "learning goals",
+    "revision strategies",
+    "group projects"
+  ],
+  "work": [
+    "deadlines",
+    "team meetings",
+    "priorities",
+    "client requests",
+    "productivity",
+    "workload"
+  ],
+  "sports": [
+    "training routine",
+    "team spirit",
+    "competition",
+    "fitness goals",
+    "sportsmanship",
+    "injury prevention"
+  ],
+  "shopping": [
+    "budget",
+    "special offers",
+    "refund policy",
+    "customer service",
+    "quality comparison",
+    "online checkout"
+  ],
+  "relationships": [
+    "shared responsibilities",
+    "misunderstandings",
+    "support network",
+    "personal boundaries",
+    "trust",
+    "compromise"
+  ],
+  "media": [
+    "headlines",
+    "source credibility",
+    "social media habits",
+    "streaming platforms",
+    "news coverage",
+    "public opinion"
+  ],
+  "money": [
+    "saving habits",
+    "monthly budget",
+    "unexpected expenses",
+    "financial goals",
+    "cashless payment",
+    "value for money"
+  ],
+  "culture": [
+    "traditions",
+    "local customs",
+    "festivals",
+    "identity",
+    "cultural exchange",
+    "social norms"
+  ],
+  "housing": [
+    "rent agreement",
+    "household chores",
+    "neighbourhood",
+    "living conditions",
+    "shared space",
+    "maintenance issues"
+  ],
+  "daily routine": [
+    "morning habits",
+    "time management",
+    "commute",
+    "healthy routines",
+    "productivity blocks",
+    "evening wind-down"
+  ],
+  "holidays": [
+    "travel plans",
+    "local traditions",
+    "gift giving",
+    "family gatherings",
+    "seasonal activities",
+    "celebration plans"
+  ],
+  "business": [
+    "meeting agenda",
+    "negotiation points",
+    "customer needs",
+    "market trends",
+    "project update",
+    "decision making"
+  ],
+  "customer service": [
+    "complaint handling",
+    "polite language",
+    "refund request",
+    "service recovery",
+    "customer expectations",
+    "follow-up support"
+  ],
+  "sustainability": [
+    "waste reduction",
+    "energy saving",
+    "reusable products",
+    "community action",
+    "sustainable transport",
+    "consumer choices"
+  ]
+}

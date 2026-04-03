@@ -1,0 +1,16 @@
+﻿node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+*.log
+*.pid
+.vscode/
+.DS_Store
+backend/data/lesson-history.json
+backend/data/*.sqlite
+backend/data/*.sqlite-shm
+backend/data/*.sqlite-wal
+backend/generated-audio/
+backend/run/

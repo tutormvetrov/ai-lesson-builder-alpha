@@ -1,0 +1,14 @@
+{
+  "name": "ai-lesson-builder",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node backend/src/server.ts",
+    "start:background": "powershell -ExecutionPolicy Bypass -File scripts/start-background.ps1",
+    "stop:background": "powershell -ExecutionPolicy Bypass -File scripts/stop-background.ps1",
+    "install:local": "powershell -ExecutionPolicy Bypass -File scripts/install-local.ps1",
+    "install:startup-task": "powershell -ExecutionPolicy Bypass -File scripts/install-startup-task.ps1",
+    "test": "node --test"
+  }
+}
